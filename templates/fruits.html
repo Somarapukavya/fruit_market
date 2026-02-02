@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>market</title>
+</head>
+<body>
+    <h2>All Fruits</h2>
+    <form method="'POST" action="{{url_for('fruits')}}">
+        <label for="search fruit"></label>
+        <input type="text" name="fruitname">
+        <button type="submit">search</button>
+    </form>
+    <br>
+    <hr>
+    <hr>
+    {% for fruit in fruits %}
+        <p>
+            {{fruit.name}} - {{fruit.price}} rupees
+            <p>sweetness level - {{fruit.sweetness}} - season:{{fruit.season}}</p>
+        </p>
+        <hr>
+        {% endfor %}  
+</body>
+</html>
